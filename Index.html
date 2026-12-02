@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Madu ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --blush: #fdf2f4;
+      --cream: #fff9f5;
+      --rose-gold: #d49a89;
+      --rose-gold-light: #f3d5cc;
+      --berry: #7a2843;
+      --berry-deep: #4a1528;
+      --ribbon-red: #c23b5c;
+      --ribbon-dark: #8f1d3b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top left, #fff5f7 0%, #fce8ed 45%, #f7d6e0 100%);
+      color: var(--berry-deep);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Animated Bokeh & Sparkles Background */
+    .bokeh-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(243, 213, 204, 0.35) 55%, rgba(255, 255, 255, 0) 75%);
+      animation: floatBokeh linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatBokeh {
+      0% {
+        transform: translateY(105vh) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Stage Transitions */
+    .stage {
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95) translateY(18px);
+      position: absolute;
+      inset: 0;
+      visibility: hidden;
+    }
+
+    .stage-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+      position: relative;
+      visibility: visible;
+    }
+
+    /* Stage 1: Luxury Ribbon-Tied Card */
+    .luxury-card {
+      background: linear-gradient(145deg, #fffdf9 0%, #fff4f6 55%, #fbe6ec 100%);
+      border: 2px solid rgba(212, 154, 137, 0.55);
+      box-shadow:
+        0 25px 60px -15px rgba(122, 40, 67, 0.25),
+        0 0 0 8px rgba(255, 255, 255, 0.65),
+        inset 0 0 30px rgba(212, 154, 137, 0.15);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow:
+        0 30px 70px -12px rgba(122, 40, 67, 0.32),
+        0 0 0 8px rgba(255, 255, 255, 0.8),
+        inset 0 0 35px rgba(212, 154, 137, 0.22);
+    }
+
+    /* Subtle Shimmer Across Card */
+    .luxury-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: cardShimmer 4.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes cardShimmer {
+      0%, 60% { left: -75%; }
+      100% { left: 145%; }
+    }
+
+    /* Satin Ribbons */
+    .ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 44px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #9e2242 0%, #d84b6f 35%, #f07b98 50%, #d84b6f 65%, #9e2242 100%);
+      box-shadow: 0 0 15px rgba(122, 40, 67, 0.28);
+      z-index: 10;
+      transition: transform 0.9s cubic-bezier(0.6, -0.1, 0.2, 1), opacity 0.8s ease;
+    }
+
+    .ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 44px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #9e2242 0%, #d84b6f 35%, #f07b98 50%, #d84b6f 65%, #9e2242 100%);
+      box-shadow: 0 4px 15px rgba(122, 40, 67, 0.25);
+      z-index: 11;
+      transition: transform 0.9s cubic-bezier(0.6, -0.1, 0.2, 1), opacity 0.8s ease;
+    }
+
+    /* Center Bow */
+    .ribbon-bow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.65s ease;
+      filter: drop-shadow(0 8px 14px rgba(122, 40, 67, 0.35));
+    }
+
+    /* Untying Animation States */
+    .card-untying .ribbon-bow {
+      transform: translate(-50%, -50%) scale(1.35) rotate(18deg);
+      opacity: 0;
+    }
+
+    .card-untying .ribbon-h {
+      transform: translateY(-50%) translateX(120%);
+      opacity: 0;
+    }
+
+    .card-untying .ribbon-v {
+      transform: translateX(-50%) translateY(-120%);
+      opacity: 0;
+    }
+
+    .card-untying.luxury-card {
+      transform: scale(1.06);
+      opacity: 0;
+      transition: transform 0.95s ease 0.35s, opacity 0.8s ease 0.4s;
+    }
+
+    /* Gentle Float Animation */
+    .float-slow {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Stage 2: Ornate Photo Frame */
+    .rose-gold-frame {
+      padding: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f6d5c3 0%, #d49a89 30%, #fff2eb 50%, #c87d6d 75%, #f6d5c3 100%);
+      box-shadow:
+        0 18px 45px rgba(122, 40, 67, 0.24),
+        0 0 28px rgba(212, 154, 137, 0.55);
+      position: relative;
+    }
+
+    /* Pulsing Gift Heart */
+    .gift-heart-btn {
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: heartPulse 2.1s ease-in-out infinite;
+      filter: drop-shadow(0 12px 24px rgba(194, 59, 92, 0.38));
+    }
+
+    .gift-heart-btn:hover {
+      animation-play-state: paused;
+      transform: scale(1.08);
+    }
+
+    .gift-heart-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* Stage 3: Polaroid Cards */
+    .polaroid-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 10px 18px 10px;
+      box-shadow: 0 14px 32px rgba(122, 40, 67, 0.14);
+      border: 1px solid rgba(212, 154, 137, 0.25);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 22px 42px rgba(122, 40, 67, 0.24);
+      z-index: 10;
+    }
+
+    .rot-1 { transform: rotate(-2.2deg); }
+    .rot-2 { transform: rotate(2deg); }
+    .rot-3 { transform: rotate(1.8deg); }
+    .rot-4 { transform: rotate(-2deg); }
+
+    /* Stage 3: Floating Background Photos (Drifting Left-to-Right) */
+    .stage3-bg-photos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .stage3-bg-photos.visible {
+      opacity: 1;
+    }
+
+    .floating-bg-photo {
+      position: absolute;
+      width: clamp(92px, 22vw, 155px);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 6px 6px 16px 6px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(122, 40, 67, 0.16);
+      opacity: 0.42;
+      filter: blur(0.5px);
+      will-change: transform;
+    }
+
+    .floating-bg-photo img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .bg-drift-1 {
+      top: 8%;
+      left: 4%;
+      animation: driftRightLeft 16s ease-in-out infinite alternate;
+    }
+
+    .bg-drift-2 {
+      top: 26%;
+      right: 4%;
+      animation: driftLeftRight 19s ease-in-out infinite alternate;
+    }
+
+    .bg-drift-3 {
+      bottom: 22%;
+      left: 6%;
+      animation: driftRightLeftSlow 22s ease-in-out infinite alternate;
+    }
+
+    .bg-drift-4 {
+      bottom: 8%;
+      right: 5%;
+      animation: driftLeftRightSlow 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftRightLeft {
+      0% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(35vw, 18px) rotate(4deg); }
+      100% { transform: translate(65vw, -12px) rotate(-3deg); }
+    }
+
+    @keyframes driftLeftRight {
+      0% { transform: translate(0, 0) rotate(5deg); }
+      50% { transform: translate(-34vw, -20px) rotate(-5deg); }
+      100% { transform: translate(-64vw, 14px) rotate(4deg); }
+    }
+
+    @keyframes driftRightLeftSlow {
+      0% { transform: translate(0, 0) rotate(4deg); }
+      50% { transform: translate(32vw, -18px) rotate(-4deg); }
+      100% { transform: translate(62vw, 16px) rotate(6deg); }
+    }
+
+    @keyframes driftLeftRightSlow {
+      0% { transform: translate(0, 0) rotate(-5deg); }
+      50% { transform: translate(-36vw, 16px) rotate(5deg); }
+      100% { transform: translate(-65vw, -14px) rotate(-4deg); }
+    }
+
+    /* Modal Heart Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 16, 32, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .heart-modal-wrapper {
+      position: relative;
+      width: min(94vw, 440px);
+      aspect-ratio: 1 / 0.94;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.75) translateY(20px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.open .heart-modal-wrapper {
+      transform: scale(1) translateY(0);
+    }
+
+    .floating-mini-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: miniHeartFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes miniHeartFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.75; }
+      50% { transform: translateY(-12px) scale(1.15); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen px-4 py-8">
+
+  <!-- Background Floating Bokeh -->
+  <div id="bokeh-layer" class="bokeh-container" aria-hidden="true"></div>
+
+  <!-- Stage 3 Floating Background Photos Layer -->
+  <div id="stage3-bg-photos" class="stage3-bg-photos" aria-hidden="true"></div>
+
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!--
+    OPTIONAL CUSTOM MP3 AUDIO:
+    If you want to use your own Happy Birthday MP3 file instead of the built-in music-box melody,
+    uncomment the <audio> tag below, put your MP3 file in the same folder, and set USE_CUSTOM_MP3 = true in the script!
+  -->
+  <!-- <audio id="custom-birthday-audio" src="happy_birthday.mp3" loop preload="auto"></audio> -->
+
+  <!-- Floating Music Toggle Button (Top-Right) -->
+  <button
+    id="music-toggle-btn"
+    type="button"
+    aria-label="Toggle Birthday Music"
+    class="fixed top-4 right-4 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/85 backdrop-blur-md border border-[#d49a89]/50 text-[#7a2843] shadow-lg hover:bg-white transition-all active:scale-95 text-sm font-medium"
+  >
+    <span id="music-icon" class="text-base">🎵</span>
+    <span id="music-label" class="hidden sm:inline">Music Off</span>
+  </button>
+
+  <!-- Main App Container -->
+  <main class="relative z-10 w-full max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[82vh]">
+
+    <!-- =========================================================
+         STAGE 1: RIBBON-TIED LUXURY BIRTHDAY CARD
+         ========================================================= -->
+    <section id="stage-1" class="stage stage-active w-full flex flex-col items-center justify-center text-center">
+      <div class="mb-5">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white/75 border border-[#d49a89]/40 text-xs uppercase tracking-[0.2em] text-[#7a2843] font-medium shadow-sm">
+          A Special Surprise For You
+        </span>
+      </div>
+
+      <!-- Tactile Ribbon-Tied Card -->
+      <div
+        id="birthday-card"
+        role="button"
+        tabindex="0"
+        aria-label="Tap the ribbon to untie your birthday card"
+        class="luxury-card w-full max-w-sm sm:max-w-md aspect-[4/5] sm:aspect-[5/4] rounded-3xl flex flex-col items-center justify-center p-8 select-none"
+      >
+        <!-- Decorative Inner Border -->
+        <div class="absolute inset-4 rounded-2xl border border-[#d49a89]/45 pointer-events-none"></div>
+
+        <!-- Subtle Background Card Text -->
+        <div class="relative z-0 flex flex-col items-center justify-center opacity-85">
+          <p class="font-serif-elegant italic text-sm text-[#9c5a6c] tracking-widest uppercase mb-1">For</p>
+          <h1 id="card-cover-name" class="font-script text-6xl sm:text-7xl text-[#7a2843] drop-shadow-sm">Madu</h1>
+          <p class="mt-3 text-xs tracking-[0.25em] uppercase text-[#b27080]">With Love & Wishes</p>
+        </div>
+
+        <!-- Vertical & Horizontal Glossy Satin Ribbons -->
+        <div class="ribbon-v" aria-hidden="true"></div>
+        <div class="ribbon-h" aria-hidden="true"></div>
+
+        <!-- Ornate Center Bow (SVG) -->
+        <div class="ribbon-bow" aria-hidden="true">
+          <svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bowGrad1" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f288a2"/>
+                <stop offset="50%" stop-color="#c9385d"/>
+                <stop offset="100%" stop-color="#871936"/>
+              </linearGradient>
+              <linearGradient id="bowGrad2" x1="128" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f6a0b5"/>
+                <stop offset="55%" stop-color="#b82c50"/>
+                <stop offset="100%" stop-color="#78132d"/>
+              </linearGradient>
+            </defs>
+            <!-- Ribbon Tails -->
+            <path d="M58 68 L34 114 L48 106 L54 118 L64 74 Z" fill="url(#bowGrad2)"/>
+            <path d="M70 68 L94 114 L80 106 L74 118 L64 74 Z" fill="url(#bowGrad1)"/>
+            <!-- Left Loop -->
+            <path d="M62 62 C36 28, 6 42, 16 66 C24 84, 48 76, 62 66 Z" fill="url(#bowGrad1)"/>
+            <path d="M58 62 C38 40, 20 50, 26 63 C31 73, 48 69, 58 64 Z" fill="#991e3e" opacity="0.35"/>
+            <!-- Right Loop -->
+            <path d="M66 62 C92 28, 122 42, 112 66 C104 84, 80 76, 66 66 Z" fill="url(#bowGrad2)"/>
+            <path d="M70 62 C90 40, 108 50, 102 63 C97 73, 80 69, 70 64 Z" fill="#991e3e" opacity="0.35"/>
+            <!-- Center Knot -->
+            <rect x="52" y="52" width="24" height="24" rx="10" fill="url(#bowGrad1)" stroke="#f9c2d0" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Floating Prompt -->
+      <div class="mt-7 float-slow">
+        <p class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 backdrop-blur-sm border border-[#d49a89]/45 text-[#7a2843] font-medium text-sm sm:text-base shadow-md">
+          Tap the ribbon to untie 🎀
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: BIRTHDAY REVEAL & "TOUCH FOR YOUR GIFT" HEART
+         ========================================================= -->
+    <section id="stage-2" class="stage stage-hidden w-full flex flex-col items-center justify-center text-center py-4">
+      <!-- Ornate Glowing Photo Frame -->
+      <div class="relative mb-6">
+        <div class="rose-gold-frame w-48 h-48 sm:w-56 sm:h-56">
+          <div class="w-full h-full rounded-full overflow-hidden bg-[#fff5f7] border-4 border-white">
+            <img
+              id="main-photo-img"
+              src=""
+              alt="Happy Birthday Madu"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+        <!-- Sparkle Accents -->
+        <span class="absolute -top-2 -right-2 text-2xl animate-pulse" aria-hidden="true">✨</span>
+        <span class="absolute bottom-2 -left-3 text-xl animate-bounce" aria-hidden="true">🌸</span>
+      </div>
+
+      <!-- Animated Script Title -->
+      <h1 class="font-script text-5xl sm:text-7xl text-[#7a2843] leading-tight drop-shadow-sm px-2">
+        Happy Birthday <span id="reveal-friend-name">Madu</span>
+      </h1>
+      <p class="font-serif-elegant italic text-base sm:text-lg text-[#8c485a] max-w-md mt-2 mb-8 px-4">
+        May your special day sparkle with endless joy, sweet memories, and everything your heart desires. ✨
+      </p>
+
+      <!-- Pulsing Glossy Heart CTA: "Touch for your Gift" -->
+      <button
+        id="gift-heart-btn"
+        type="button"
+        aria-label="Touch for your Gift"
+        class="gift-heart-btn relative w-44 h-40 sm:w-48 sm:h-44 flex items-center justify-center focus:outline-none"
+      >
+        <svg viewBox="0 0 220 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="glossyHeartGrad" cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#ff8da8"/>
+              <stop offset="40%" stop-color="#e33661"/>
+              <stop offset="85%" stop-color="#b01c42"/>
+              <stop offset="100%" stop-color="#7d0f2d"/>
+            </radialGradient>
+          </defs>
+          <path
+            d="M110 186 C110 186 18 128 18 65 C18 32 44 12 73 12 C91 12 103 22 110 34 C117 22 129 12 147 12 C176 12 202 32 202 65 C202 128 110 186 110 186 Z"
+            fill="url(#glossyHeartGrad)"
+            stroke="#ffd6e0"
+            stroke-width="3"
+          />
+          <!-- Glossy Highlight -->
+          <ellipse cx="64" cy="48" rx="22" ry="11" transform="rotate(-28 64 48)" fill="rgba(255,255,255,0.32)"/>
+        </svg>
+
+        <!-- Centered Text Inside Heart -->
+        <span class="absolute inset-0 flex flex-col items-center justify-center px-6 pb-4 text-white text-center pointer-events-none">
+          <span class="text-xs sm:text-sm font-semibold tracking-wide leading-snug drop-shadow">
+            Touch for<br/>your Gift
+          </span>
+          <span class="text-sm mt-1">🎁</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: 4-PHOTO GALLERY & HEART MESSAGE POPUPS
+         ========================================================= -->
+    <section id="stage-3" class="stage stage-hidden w-full flex flex-col items-center justify-center text-center py-2">
+      <div class="mb-6">
+        <h2 class="font-script text-4xl sm:text-5xl text-[#7a2843]">Your Birthday Gift ✨</h2>
+        <p class="text-xs sm:text-sm text-[#8c485a] mt-1 bg-white/70 inline-block px-4 py-1.5 rounded-full border border-[#d49a89]/35">
+          Tap each photo to reveal your special wish 💌
+        </p>
+      </div>
+
+      <!-- 2x2 Responsive Polaroid Grid -->
+      <div id="gallery-grid" class="grid grid-cols-2 gap-4 sm:gap-6 w-full max-w-lg px-1">
+        <!-- Populated dynamically from CONFIG.gallery -->
+      </div>
+
+      <!-- Replay Card Button -->
+      <div class="mt-9">
+        <button
+          id="replay-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/85 hover:bg-white text-[#7a2843] border border-[#d49a89]/55 shadow-md hover:shadow-lg transition-all active:scale-95 text-sm font-medium"
+        >
+          <span>🎀</span> Replay Card
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       HEART MESSAGE MODAL OVERLAY
+       ========================================================= -->
+  <div id="heart-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-quote-text">
+    <div class="heart-modal-wrapper">
+      <!-- Floating Decorative Mini-Hearts -->
+      <span class="floating-mini-heart -top-3 left-6 text-2xl" style="animation-delay: 0s;">💖</span>
+      <span class="floating-mini-heart top-4 right-4 text-xl" style="animation-delay: 0.9s;">✨</span>
+      <span class="floating-mini-heart bottom-6 left-4 text-xl" style="animation-delay: 1.5s;">🌸</span>
+      <span class="floating-mini-heart bottom-4 right-8 text-2xl" style="animation-delay: 0.4s;">💕</span>
+
+      <!-- Close Button -->
+      <button
+        id="close-modal-btn"
+        type="button"
+        aria-label="Close message"
+        class="absolute -top-2 right-2 sm:right-4 z-30 w-10 h-10 rounded-full bg-white text-[#7a2843] shadow-lg border border-[#d49a89]/50 flex items-center justify-center font-bold text-lg hover:bg-[#fff2f5] active:scale-95 transition"
+      >
+        ✕
+      </button>
+
+      <!-- Large Crisp SVG Heart Backdrop -->
+      <svg viewBox="0 0 400 375" class="w-full h-full drop-shadow-[0_22px_45px_rgba(176,28,66,0.5)]" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="modalHeartGrad" cx="50%" cy="32%" r="72%">
+            <stop offset="0%" stop-color="#ff6b91"/>
+            <stop offset="55%" stop-color="#d42855"/>
+            <stop offset="100%" stop-color="#871434"/>
+          </radialGradient>
+        </defs>
+        <path
+          d="M200 352 C200 352 24 242 24 122 C24 58 74 18 132 18 C166 18 188 36 200 58 C212 36 234 18 268 18 C326 18 376 58 376 122 C376 242 200 352 200 352 Z"
+          fill="url(#modalHeartGrad)"
+          stroke="#ffe0e8"
+          stroke-width="6"
+        />
+      </svg>
+
+      <!-- Quote Content Perfectly Centered Inside Heart -->
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-12 sm:px-16 pb-10 pt-6 pointer-events-none">
+        <!-- Small Circular Thumbnail -->
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border-2 border-[#ffe0e8] shadow-md mb-2.5 shrink-0 bg-white">
+          <img id="modal-thumb" src="" alt="Selected memory" class="w-full h-full object-cover" />
+        </div>
+
+        <p id="modal-caption" class="text-[11px] uppercase tracking-[0.2em] text-[#ffd6e0] font-medium mb-1.5"></p>
+
+        <p id="modal-quote-text" class="font-serif-elegant italic text-white text-sm sm:text-base leading-relaxed drop-shadow-sm max-w-[230px] sm:max-w-[260px]">
+          <!-- Quote text injected here -->
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPT
+       ========================================================= -->
+  <script>
+    /**
+     * =========================================================
+     * EASY CONFIGURATION (Edit Madu's name, photos & wishes here)
+     * =========================================================
+     */
+    const CONFIG = {
+      friendName: "Madu",
+
+      // Replace with Madu's real photo path, e.g. 'madu_main.jpg'
+      mainPhoto: "IMG-20261202-WA0023.jpg",
+
+      // Set to true if you uncommented the <audio id="custom-birthday-audio"> tag above
+      USE_CUSTOM_MP3: false,
+
+      // 4 Gallery Photos & Their Heartfelt Birthday Quotes
+      gallery: [
+        {
+          // Replace with e.g. 'madu_1.jpg'
+          photo: "sara.jpeg",
+          caption: "Sara",
+          quote: "Wishing you a year filled with laughter, bright mornings, and dreams that come true effortlessly. Happy Birthday, Madu!"
+        },
+        {
+          // Replace with e.g. 'madu_2.jpg'
+          photo: "thisars.jpeg",
+          caption: "Thishara",
+          quote: "Thank you for bringing so much warmth and kindness into the world. You deserve all the happiness today and always."
+        },
+        {
+          // Replace with e.g. 'madu_3.jpg'
+          photo: "tharindi.jpeg",
+          caption: "Tharindi",
+          quote: "May every single moment of your new chapter sparkle with love, peace, and unforgettable adventures."
+        },
+        {
+          // Replace with e.g. 'madu_4.jpg'
+          photo: "mama 2.jpeg",
+          caption: "Dias",
+          quote: "Here’s to another wonderful year of your beautiful smile and our cherished friendship. Stay shining, dear Madu!"
+        }
+      ],
+
+      // 4 Floating Background Photos behind Stage 3 Memory Cards
+      bgPhotos: [
+        // Replace with e.g. 'bg_1.jpg'
+        "WhatsApp Image 2026-12-02 at 22.26.13.jpeg",
+        // Replace with e.g. 'bg_2.jpg'
+        "WhatsApp Image 2026-12-02 at 22.26.14.jpeg",
+        // Replace with e.g. 'bg_3.jpg'
+        "WhatsApp Image 2026-12-02 at 22.26.15.jpeg",
+        // Replace with e.g. 'bg_4.jpg'
+        "34.jpeg"
+      ]
+    };
+
+    /* =========================================================
+       DOM REFERENCES
+       ========================================================= */
+    const stage1 = document.getElementById("stage-1");
+    const stage2 = document.getElementById("stage-2");
+    const stage3 = document.getElementById("stage-3");
+    const stage3BgPhotos = document.getElementById("stage3-bg-photos");
+
+    const birthdayCard = document.getElementById("birthday-card");
+    const cardCoverName = document.getElementById("card-cover-name");
+    const revealFriendName = document.getElementById("reveal-friend-name");
+    const mainPhotoImg = document.getElementById("main-photo-img");
+    const giftHeartBtn = document.getElementById("gift-heart-btn");
+    const galleryGrid = document.getElementById("gallery-grid");
+    const replayBtn = document.getElementById("replay-btn");
+
+    const heartModal = document.getElementById("heart-modal");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const modalThumb = document.getElementById("modal-thumb");
+    const modalCaption = document.getElementById("modal-caption");
+    const modalQuoteText = document.getElementById("modal-quote-text");
+
+    const musicToggleBtn = document.getElementById("music-toggle-btn");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+
+    let isUntying = false;
+
+    /* =========================================================
+       INITIALIZE CONTENT FROM CONFIG
+       ========================================================= */
+    function initContent() {
+      cardCoverName.textContent = CONFIG.friendName;
+      revealFriendName.textContent = CONFIG.friendName;
+
+      mainPhotoImg.src = CONFIG.mainPhoto;
+      mainPhotoImg.onerror = function () {
+        this.src = "https://placehold.co/600x600/f7d6e0/7a2843?text=Happy+Birthday";
+      };
+
+      // Build 2x2 Polaroid Gallery
+      galleryGrid.innerHTML = "";
+      const rotClasses = ["rot-1", "rot-2", "rot-3", "rot-4"];
+
+      CONFIG.gallery.forEach((item, index) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `polaroid-card ${rotClasses[index % 4]} text-left focus:outline-none`;
+        card.setAttribute("aria-label", `Open wish for ${item.caption}`);
+
+        card.innerHTML = `
+          <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#fff5f7]">
+            <img
+              src="${item.photo}"
+              alt="${item.caption}"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/500x500/fce4ec/7a2843?text=Photo+${index + 1}'"
+            />
+          </div>
+          <div class="mt-2.5 flex items-center justify-between px-1">
+            <span class="font-serif-elegant italic text-sm text-[#7a2843]">${item.caption}</span>
+            <span class="text-sm">💖</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openHeartModal(item));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    /* =========================================================
+       FLOATING BOKEH BACKGROUND GENERATOR
+       ========================================================= */
+    function createBokeh() {
+      const container = document.getElementById("bokeh-layer");
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("div");
+        dot.className = "bokeh";
+        const size = Math.random() * 65 + 25;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${Math.random() * 12 + 12}s`;
+        dot.style.animationDelay = `${Math.random() * -20}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    /* =========================================================
+       STAGE 3 FLOATING BACKGROUND PHOTOS GENERATOR
+       ========================================================= */
+    function createStage3BgPhotos() {
+      stage3BgPhotos.innerHTML = "";
+      const driftClasses = ["bg-drift-1", "bg-drift-2", "bg-drift-3", "bg-drift-4"];
+
+      CONFIG.bgPhotos.forEach((photoUrl, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = `floating-bg-photo ${driftClasses[index % 4]}`;
+        wrapper.innerHTML = `
+          <img
+            src="${photoUrl}"
+            alt=""
+            onerror="this.src='https://placehold.co/400x400/f7d6e0/7a2843?text=BG+${index + 1}'"
+          />
+        `;
+        stage3BgPhotos.appendChild(wrapper);
+      });
+    }
+
+    /* =========================================================
+       STAGE NAVIGATION
+       ========================================================= */
+    function showStage(targetStage) {
+      [stage1, stage2, stage3].forEach((s) => {
+        if (s === targetStage) {
+          s.classList.remove("stage-hidden");
+          s.classList.add("stage-active");
+        } else {
+          s.classList.remove("stage-active");
+          s.classList.add("stage-hidden");
+        }
+      });
+
+      // Show floating background photos only on Stage 3 (Memory Cards)
+      if (targetStage === stage3) {
+        stage3BgPhotos.classList.add("visible");
+      } else {
+        stage3BgPhotos.classList.remove("visible");
+      }
+    }
+
+    /* =========================================================
+       STAGE INTERACTIONS (UNTIE RIBBON, GIFT HEART, REPLAY)
+       ========================================================= */
+    function handleUntieCard() {
+      if (isUntying) return;
+      isUntying = true;
+
+      birthdayCard.classList.add("card-untying");
+      startBirthdayMusic();
+      launchConfetti(110);
+
+      setTimeout(() => {
+        showStage(stage2);
+        launchConfetti(80);
+      }, 950);
+    }
+
+    birthdayCard.addEventListener("click", handleUntieCard);
+    birthdayCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleUntieCard();
+      }
+    });
+
+    giftHeartBtn.addEventListener("click", () => {
+      launchConfetti(90);
+      showStage(stage3);
+    });
+
+    replayBtn.addEventListener("click", () => {
+      isUntying = false;
+      birthdayCard.classList.remove("card-untying");
+      showStage(stage1);
+    });
+
+    /* =========================================================
+       HEART WISH MODAL
+       ========================================================= */
+    function openHeartModal(item) {
+      modalThumb.src = item.photo;
+      modalThumb.onerror = function () {
+        this.src = "https://placehold.co/200x200/fce4ec/7a2843?text=%F0%9F%92%96";
+      };
+      modalCaption.textContent = item.caption;
+      modalQuoteText.textContent = `"${item.quote}"`;
+      heartModal.classList.add("open");
+      launchConfetti(45);
+    }
+
+    function closeHeartModal() {
+      heartModal.classList.remove("open");
+    }
+
+    closeModalBtn.addEventListener("click", closeHeartModal);
+    heartModal.addEventListener("click", (e) => {
+      if (e.target === heartModal) closeHeartModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && heartModal.classList.contains("open")) {
+        closeHeartModal();
+      }
+    });
+
+    /* =========================================================
+       WEB AUDIO API - HAPPY BIRTHDAY MUSIC BOX MELODY
+       ========================================================= */
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let melodyTimer = null;
+
+    // Frequencies (Hz) for Happy Birthday melody
+    const NOTES = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+      G4: 392.00, A4: 440.00, Bb4: 466.16, C5: 523.25
+    };
+
+    const HAPPY_BIRTHDAY_MELODY = [
+      { note: "C4", dur: 0.32 }, { note: "C4", dur: 0.22 }, { note: "D4", dur: 0.54 }, { note: "C4", dur: 0.54 }, { note: "F4", dur: 0.54 }, { note: "E4", dur: 1.05 },
+      { note: "C4", dur: 0.32 }, { note: "C4", dur: 0.22 }, { note: "D4", dur: 0.54 }, { note: "C4", dur: 0.54 }, { note: "G4", dur: 0.54 }, { note: "F4", dur: 1.05 },
+      { note: "C4", dur: 0.32 }, { note: "C4", dur: 0.22 }, { note: "C5", dur: 0.54 }, { note: "A4", dur: 0.54 }, { note: "F4", dur: 0.54 }, { note: "E4", dur: 0.54 }, { note: "D4", dur: 0.95 },
+      { note: "Bb4", dur: 0.32 }, { note: "Bb4", dur: 0.22 }, { note: "A4", dur: 0.54 }, { note: "F4", dur: 0.54 }, { note: "G4", dur: 0.54 }, { note: "F4", dur: 1.2 }
+    ];
+
+    function updateMusicUI() {
+      if (isMusicPlaying) {
+        musicIcon.textContent = "🎶";
+        musicLabel.textContent = "Music On";
+      } else {
+        musicIcon.textContent = "🎵";
+        musicLabel.textContent = "Music Off";
+      }
+    }
+
+    function playMusicBoxNote(freq, startTime, duration) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.18, startTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.02);
+    }
+
+    function scheduleMelodyLoop() {
+      if (!isMusicPlaying || !audioCtx) return;
+
+      let time = audioCtx.currentTime + 0.05;
+      let totalDuration = 0;
+
+      HAPPY_BIRTHDAY_MELODY.forEach(({ note, dur }) => {
+        playMusicBoxNote(NOTES[note], time, dur * 0.95);
+        time += dur;
+        totalDuration += dur;
+      });
+
+      clearTimeout(melodyTimer);
+      melodyTimer = setTimeout(() => {
+        if (isMusicPlaying) scheduleMelodyLoop();
+      }, (totalDuration + 0.6) * 1000);
+    }
+
+    function startBirthdayMusic() {
+      if (isMusicPlaying) return;
+
+      if (CONFIG.USE_CUSTOM_MP3) {
+        const customAudio = document.getElementById("custom-birthday-audio");
+        if (customAudio) {
+          customAudio.play().catch(() => {});
+          isMusicPlaying = true;
+          updateMusicUI();
+          return;
+        }
+      }
+
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        isMusicPlaying = true;
+        updateMusicUI();
+        scheduleMelodyLoop();
+      } catch (err) {
+        console.warn("Web Audio not supported:", err);
+      }
+    }
+
+    function stopBirthdayMusic() {
+      isMusicPlaying = false;
+      clearTimeout(melodyTimer);
+
+      if (CONFIG.USE_CUSTOM_MP3) {
+        const customAudio = document.getElementById("custom-birthday-audio");
+        if (customAudio) customAudio.pause();
+      }
+
+      if (audioCtx && audioCtx.state === "running") {
+        audioCtx.suspend();
+      }
+      updateMusicUI();
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      if (isMusicPlaying) {
+        stopBirthdayMusic();
+      } else {
+        startBirthdayMusic();
+      }
+    });
+
+    /* =========================================================
+       CANVAS CONFETTI & SPARKLE CELEBRATION
+       ========================================================= */
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const ctx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    const CONFETTI_COLORS = ["#e33661", "#f4a2b8", "#d49a89", "#ffd166", "#ffffff", "#b82c50"];
+
+    function launchConfetti(amount = 100) {
+      for (let i = 0; i < amount; i++) {
+        confettiParticles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
+          y: window.innerHeight * 0.42 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 12,
+          vy: Math.random() * -11 - 3,
+          size: Math.random() * 7 + 4,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          alpha: 1,
+          shape: Math.random() > 0.4 ? "rect" : "circle"
+        });
+      }
+
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22; // gravity
+        p.vx *= 0.99;
+        p.rotation += p.vRot;
+        p.alpha -= 0.008;
+
+        if (p.alpha <= 0 || p.y > confettiCanvas.height + 20) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === "rect") {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /* =========================================================
+       BOOT APPLICATION
+       ========================================================= */
+    window.addEventListener("load", () => {
+      initContent();
+      createBokeh();
+      createStage3BgPhotos();
+    });
+  </script>
+</body>
+</html>
